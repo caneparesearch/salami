@@ -1,6 +1,13 @@
 # SALAMI: Symmetric, Stoichiometric and Low-energy Slab Model Generator
 
-![image](https://raw.githubusercontent.com/lamdalamda/salami/master/docs/source/salami.jpeg)
+<p align="center"><img src="docs/source/SALAMI.jpeg" width="600" alt="SALAMI"></p>
+
+<p align="center">
+  <img src="docs/source/salami_znsb2o6_201.gif" width="800"
+       alt="ZnSb2O6 (201): no flat plane keeps every SbO6; SALAMI symmetrizes the slab, removes undercoordinated Sb, keeps the O that Sb coordination needs, enumerates 1928 valid combinations by Ewald energy and relaxes the lowest in DFT">
+</p>
+
+*ZnSb₂O₆ (201), drawn from real calculations. COHP shows Sb–O bonds about six times stronger than Zn–O, so every Sb must keep at least 5 O, yet no flat plane keeps every SbO₆. After the undercoordinated Sb go, 10 of the 50 O near the surface may not be removed: each would leave an SbO₄. SALAMI enumerates the 1928 valid combinations and keeps the lowest Ewald energy, which relaxes in DFT with every Sb coordination unchanged: 1.29 J/m² (PBEsol). Illustrations: [いらすとや](https://www.irasutoya.com/).*
 
 
 **Author:** Weihang Xie ([wxie@u.nus.edu](mailto:wxie@u.nus.edu))
@@ -80,6 +87,15 @@ SALAMI operates through a four-stage atomic trimming process:
 2. **Symmetrization:** Removes atoms from the bottom surface to achieve spatial symmetry.
 3. **Coordination Trimming:** Targets and removes surface atoms violating the minimum coordination constraints. This trimming is applied symmetrically.
 4. **Stoichiometric Recovery:** Executes a combinatorial search within a user-defined surface depth. It evaluates all possible symmetric atom removals to restore exact stoichiometry and charge neutrality.
+
+The same four steps on β-Li₃PS₄ (110):
+
+<p align="center">
+  <img src="docs/source/salami_li3ps4_110.gif" width="800"
+       alt="Flat cleavage of beta-Li3PS4 (110) cuts PS4 units; SALAMI symmetrizes the slab, enumerates every valid removal by Ewald energy, keeps the lowest and relaxes it in DFT">
+</p>
+
+*β-Li₃PS₄ (110), drawn from real calculations. A flat plane breaks the PS₄ units and the surface energy is 0.58 J/m². SALAMI symmetrizes the slab, enumerates all 84 valid removals that keep PS₄, ranks them by Ewald energy and keeps the lowest. The surface energy of the final structure with every PS₄ intact is 0.29 J/m² (PBEsol). Illustrations: [いらすとや](https://www.irasutoya.com/).*
 
 ---
 
